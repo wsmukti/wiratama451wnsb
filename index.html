@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SMK WIRATAMA 45.1 WONOSOBO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            /* Menghindari scroll bar horizontal di HP */
+            overflow-x: hidden;
+            /* Memberi ruang di bawah agar tidak tertutup bottom nav */
+            padding-bottom: 70px; 
+        }
+
+        .hero-pattern {
+            background-color: #1e3a8a;
+            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.7) 0%, rgba(30, 58, 138, 0.9) 100%), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll; /* Lebih baik scroll untuk HP */
+        }
+
+        /* Hilangkan scrollbar untuk galeri horizontal di HP */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* YouTube Play Button Animation */
+        .play-btn-wrapper:active .play-btn, .play-btn-wrapper:hover .play-btn {
+            transform: scale(1.1);
+            color: #ff0000;
+        }
+        
+        /* Floating CTA WhatsApp */
+        .float-wa {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            z-index: 40;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Bottom Nav Active State */
+        .nav-item.active {
+            color: #1e3a8a; /* blue-900 */
+        }
+        .nav-item.active .nav-icon {
+            background-color: #dbeafe; /* blue-100 */
+            color: #1d4ed8; /* blue-700 */
+            border-radius: 9999px;
+            padding: 4px 16px;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- Top Header (Simple & Clean for Mobile) -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm fixed top-0 w-full z-50 transition-all duration-300" id="header">
+        <div class="px-4 py-3 flex items-center justify-center gap-3">
+            <img src="https://pbs.twimg.com/profile_images/1249850041998536704/Ypxn2dPm_400x400.jpg" alt="Logo SMK Wiratama 45.1" class="w-9 h-9 rounded-full object-cover shadow-sm border border-gray-200">
+            <div class="text-center">
+                <h1 class="font-bold text-base leading-tight text-blue-900">SMK WIRATAMA 45.1</h1>
+                <p class="text-[10px] text-gray-500 font-medium tracking-widest uppercase">Wonosobo</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating WhatsApp Button (Mobile Friendly CTA) -->
+    <a href="https://wa.me/6285156900445" target="_blank" class="float-wa md:hidden bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-green-500/40 border-2 border-white">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Bottom Navigation Bar (Mobile App Style) -->
+    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 z-50 md:hidden pb-safe">
+        <div class="flex justify-around items-center h-[65px] px-2">
+            <a href="#beranda" class="nav-item active flex flex-col items-center justify-center w-full text-gray-500" onclick="setActiveNav(this)">
+                <div class="nav-icon transition-all duration-300 mb-1">
+                    <i class="fas fa-home text-xl"></i>
+                </div>
+                <span class="text-[10px] font-medium">Beranda</span>
+            </a>
+            <a href="#profil" class="nav-item flex flex-col items-center justify-center w-full text-gray-500" onclick="setActiveNav(this)">
+                <div class="nav-icon transition-all duration-300 mb-1">
+                    <i class="fas fa-info-circle text-xl"></i>
+                </div>
+                <span class="text-[10px] font-medium">Profil</span>
+            </a>
+            <a href="#program" class="nav-item flex flex-col items-center justify-center w-full text-gray-500" onclick="setActiveNav(this)">
+                <div class="nav-icon transition-all duration-300 mb-1">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                </div>
+                <span class="text-[10px] font-medium">Jurusan</span>
+            </a>
+            <a href="#kegiatan" class="nav-item flex flex-col items-center justify-center w-full text-gray-500" onclick="setActiveNav(this)">
+                <div class="nav-icon transition-all duration-300 mb-1">
+                    <i class="fas fa-images text-xl"></i>
+                </div>
+                <span class="text-[10px] font-medium">Galeri</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Desktop Navigation (Hidden on Mobile) -->
+    <div class="hidden md:flex fixed top-0 w-full bg-white shadow-md z-50 h-20 items-center justify-center px-8">
+        <div class="flex items-center gap-4 mr-auto">
+            <img src="https://pbs.twimg.com/profile_images/1249850041998536704/Ypxn2dPm_400x400.jpg" alt="Logo SMK Wiratama 45.1" class="w-12 h-12 rounded-full object-cover">
+            <div>
+                <h1 class="font-bold text-lg leading-tight text-blue-900">SMK WIRATAMA 45.1</h1>
+                <p class="text-xs text-gray-500 font-medium tracking-wider">WONOSOBO</p>
+            </div>
+        </div>
+        <div class="flex space-x-8 items-center">
+            <a href="#beranda" class="text-gray-600 hover:text-blue-700 font-medium">Beranda</a>
+            <a href="#profil" class="text-gray-600 hover:text-blue-700 font-medium">Profil</a>
+            <a href="#program" class="text-gray-600 hover:text-blue-700 font-medium">Jurusan</a>
+            <a href="#kegiatan" class="text-gray-600 hover:text-blue-700 font-medium">Galeri</a>
+            <a href="#kontak" class="bg-yellow-500 hover:bg-yellow-400 text-blue-900 font-semibold px-6 py-2.5 rounded-full shadow-md">Hubungi Kami</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main class="md:pt-20"> <!-- Padding top for desktop nav -->
+
+        <!-- 1. Hero Section (Mobile Optimized) -->
+        <section id="beranda" class="hero-pattern min-h-[90vh] md:min-h-screen flex items-center justify-center pt-16 pb-12 px-4 relative">
+            <div class="text-center w-full max-w-lg md:max-w-4xl mx-auto z-10">
+                
+                <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-yellow-300 font-medium text-[11px] md:text-sm mb-6">
+                    <i class="fas fa-star mr-2"></i> Akreditasi B | NPSN: 20306817
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl font-extrabold text-white leading-[1.1] mb-4 tracking-tight drop-shadow-lg">
+                    Langkah Awal <br>
+                    <span class="text-yellow-400">Masa Depanmu</span>
+                </h2>
+                
+                <p class="text-sm md:text-lg text-blue-100 mb-8 px-2 md:px-0 font-light leading-relaxed">
+                    Bergabung bersama SMK Wiratama 45.1 Wonosobo. Siap Kerja, Cerdas, dan Berkarakter.
+                </p>
+                
+                <div class="flex flex-col md:flex-row gap-4 w-full px-4 md:px-0 md:justify-center">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqLlaB7KcatSRl6_16f2vV2OlQlb-x9s-OUs9hMT_yHViR1A/viewform" target="_blank" class="w-full md:w-auto bg-yellow-500 active:bg-yellow-600 md:hover:bg-yellow-400 text-blue-950 font-bold px-6 py-4 rounded-2xl md:rounded-full transition-transform transform active:scale-95 shadow-xl flex items-center justify-center gap-2 text-base">
+                        Daftar Sekarang <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#program" class="w-full md:w-auto bg-white/10 active:bg-white/20 md:hover:bg-white/20 text-white font-semibold px-6 py-4 rounded-2xl md:rounded-full transition-transform transform active:scale-95 border border-white/40 backdrop-blur-sm flex items-center justify-center text-base">
+                        Jelajahi Jurusan
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/70 animate-bounce hidden md:block">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </div>
+        </section>
+
+        <!-- Stats Section (Horizontal Scroll on Mobile) -->
+        <section class="bg-blue-900 text-white py-6 md:py-12 relative z-20 md:-mt-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-4 md:grid md:grid-cols-4 pb-2 md:pb-0">
+                    <!-- Stat Card -->
+                    <div class="min-w-[140px] md:min-w-0 bg-blue-800/50 p-4 rounded-2xl text-center snap-center border border-blue-700/50">
+                        <i class="fas fa-user-graduate text-2xl md:text-3xl text-yellow-400 mb-2"></i>
+                        <h3 class="text-2xl md:text-3xl font-bold">1000+</h3>
+                        <p class="text-blue-200 text-[10px] md:text-sm uppercase tracking-wider mt-1">Alumni</p>
+                    </div>
+                    <!-- Stat Card -->
+                    <div class="min-w-[140px] md:min-w-0 bg-blue-800/50 p-4 rounded-2xl text-center snap-center border border-blue-700/50">
+                        <i class="fas fa-chalkboard-teacher text-2xl md:text-3xl text-yellow-400 mb-2"></i>
+                        <h3 class="text-2xl md:text-3xl font-bold">50+</h3>
+                        <p class="text-blue-200 text-[10px] md:text-sm uppercase tracking-wider mt-1">Guru Ahli</p>
+                    </div>
+                    <!-- Stat Card -->
+                    <div class="min-w-[140px] md:min-w-0 bg-blue-800/50 p-4 rounded-2xl text-center snap-center border border-blue-700/50">
+                        <i class="fas fa-building text-2xl md:text-3xl text-yellow-400 mb-2"></i>
+                        <h3 class="text-2xl md:text-3xl font-bold">2</h3>
+                        <p class="text-blue-200 text-[10px] md:text-sm uppercase tracking-wider mt-1">Kampus</p>
+                    </div>
+                    <!-- Stat Card -->
+                    <div class="min-w-[140px] md:min-w-0 bg-blue-800/50 p-4 rounded-2xl text-center snap-center border border-blue-700/50">
+                        <i class="fas fa-handshake text-2xl md:text-3xl text-yellow-400 mb-2"></i>
+                        <h3 class="text-2xl md:text-3xl font-bold">30+</h3>
+                        <p class="text-blue-200 text-[10px] md:text-sm uppercase tracking-wider mt-1">Mitra Industri</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Profil Section (Mobile Layout) -->
+        <section id="profil" class="py-16 md:py-24 bg-white px-4 md:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-blue-600 font-bold tracking-widest uppercase text-xs">Profil Sekolah</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">Mengenal Kami</h2>
+                    <div class="h-1 w-16 bg-yellow-400 rounded-full mx-auto mt-4"></div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <!-- Video Section (Full width on mobile) -->
+                    <div class="w-full md:w-1/2">
+                        <a href="https://www.youtube.com/watch?v=5qS2c94xMlM" target="_blank" class="block relative rounded-3xl overflow-hidden shadow-2xl play-btn-wrapper bg-gray-900 aspect-video group">
+                            <img src="https://img.youtube.com/vi/5qS2c94xMlM/maxresdefault.jpg" alt="Video Profil" class="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition duration-500">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 md:w-20 md:h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/50 play-btn transition-transform duration-300">
+                                    <i class="fas fa-play text-2xl md:text-3xl text-white ml-1"></i>
+                                </div>
+                            </div>
+                        </a>
+                        <p class="text-center text-xs text-gray-500 mt-3"><i class="fab fa-youtube text-red-500"></i> Tap untuk menonton di YouTube</p>
+                    </div>
+
+                    <!-- Text & Info Section -->
+                    <div class="w-full md:w-1/2 space-y-6">
+                        <p class="text-gray-600 text-sm md:text-base leading-relaxed text-justify md:text-left">
+                            SMK Wiratama 45.1 Wonosobo adalah institusi vokasi swasta terbaik yang berdedikasi tinggi mencetak generasi siap kerja. Kami menggabungkan teori akademis dengan praktek industri yang riil.
+                        </p>
+                        
+                        <!-- Mobile Style Info Card -->
+                        <div class="bg-blue-50 rounded-2xl p-5 border border-blue-100 shadow-sm">
+                            <h4 class="font-bold text-blue-900 mb-4 text-sm md:text-lg border-b border-blue-200 pb-2">Informasi Penting</h4>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-green-500 shadow-sm shrink-0"><i class="fas fa-check text-sm"></i></div>
+                                    <div><span class="font-bold block text-xs text-gray-500">NPSN</span>20306817</div>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-green-500 shadow-sm shrink-0"><i class="fas fa-medal text-sm"></i></div>
+                                    <div><span class="font-bold block text-xs text-gray-500">Akreditasi</span>B (Tahun 2021)</div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-blue-500 shadow-sm shrink-0 mt-1"><i class="fas fa-map-marker-alt text-sm"></i></div>
+                                    <div>
+                                        <span class="font-bold block text-xs text-gray-500 mb-1">Lokasi Kampus</span>
+                                        <span class="block mb-1 text-xs">Kampus 1: Jl. Kolonel Karjono No. 43</span>
+                                        <span class="block text-xs">Kampus 2: Jl. Tumenggung Jogonegoro KM 4</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Program Keahlian (Mobile Cards) -->
+        <section id="program" class="py-16 md:py-24 bg-slate-50 px-4 md:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-blue-600 font-bold tracking-widest uppercase text-xs">Vokasi Pilihan</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">Jurusan Kami</h2>
+                    <div class="h-1 w-16 bg-yellow-400 rounded-full mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Card 1: TBO -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col active:scale-[0.98] transition-transform">
+                        <div class="h-48 relative">
+                            <img src="https://i.ibb.co.com/YF5vwXBY/IMG-20260421-073920-935.jpg" alt="Teknik Bodi Otomotif" class="w-full h-full object-cover">
+                            <!-- Overlay Label -->
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-red-600 shadow-sm">
+                                TBO
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h4 class="text-lg font-bold text-gray-900 mb-2">Teknik Bodi Otomotif</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-4 flex-1">Pakar perawatan, pengecatan (body painting), dan perbaikan bodi kendaraan standar industri.</p>
+                            <div class="flex gap-2 text-xs font-medium text-gray-400 mt-auto border-t border-gray-100 pt-4">
+                                <span class="bg-gray-100 px-2 py-1 rounded">Las</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded">Painting</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded">Oven</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: TP -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col active:scale-[0.98] transition-transform">
+                        <div class="h-48 relative">
+                            <img src="https://i.ibb.co.com/mr1Ldqyz/IMG-20260421-073935-467.jpg" alt="Teknik Pemesinan" class="w-full h-full object-cover">
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-gray-700 shadow-sm">
+                                TP
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h4 class="text-lg font-bold text-gray-900 mb-2">Teknik Pemesinan</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-4 flex-1">Fokus manufaktur, pengoperasian mesin bubut, frais, CNC, dan pembuatan komponen presisi.</p>
+                            <div class="flex gap-2 text-xs font-medium text-gray-400 mt-auto border-t border-gray-100 pt-4">
+                                <span class="bg-gray-100 px-2 py-1 rounded">Bubut</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded">CNC</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded">Manufaktur</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: DKV -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col active:scale-[0.98] transition-transform">
+                        <div class="h-48 relative">
+                            <img src="https://i.ibb.co.com/k2KqZfZC/IMG-20260421-074004-871.jpg" alt="Desain Komunikasi Visual" class="w-full h-full object-cover">
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-purple-600 shadow-sm">
+                                DKV
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h4 class="text-lg font-bold text-gray-900 mb-2">Desain Komunikasi Visual</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-4 flex-1">Kreator visual digital, ahli desain grafis, fotografi, videografi, dan multimedia modern.</p>
+                            <div class="flex gap-2 text-xs font-medium text-gray-400 mt-auto border-t border-gray-100 pt-4">
+                                <span class="bg-gray-100 px-2 py-1 rounded">Desain</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded">Kamera</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded">Editor</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: AKL -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col active:scale-[0.98] transition-transform">
+                        <div class="h-48 relative">
+                            <img src="https://i.ibb.co.com/RTh6CMYy/IMG-20260421-073952-761.jpg" alt="Akuntansi Keuangan Lembaga" class="w-full h-full object-cover">
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-green-600 shadow-sm">
+                                AKL
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h4 class="text-lg font-bold text-gray-900 mb-2">Akuntansi & Keuangan</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-4 flex-1">Ahli pembukuan, pelaporan keuangan, pajak, dan pengoperasian software akuntansi.</p>
+                            <div class="flex gap-2 text-xs font-medium text-gray-400 mt-auto border-t border-gray-100 pt-4">
+                                <span class="bg-gray-100 px-2 py-1 rounded">Statistik</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded">Lab Akuntansi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Galeri Instagram (Mobile Grid) -->
+        <section id="kegiatan" class="py-16 md:py-24 bg-white px-2 sm:px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-end mb-6 px-2">
+                    <div>
+                        <h2 class="text-2xl md:text-4xl font-extrabold text-gray-900 leading-tight">Galeri <br> <span class="text-blue-600">Kegiatan</span></h2>
+                    </div>
+                    <a href="https://www.instagram.com/wiratama45_1?igsh=MTg0b3oza3Y4ZWt4" target="_blank" class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-pink-600 active:bg-pink-100 transition-colors shrink-0">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                </div>
+
+                <!-- Grid Rapat Khas Instagram untuk HP (2 Kolom di HP) -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-1 sm:gap-2">
+                    <a href="https://www.instagram.com/wiratama45_1" target="_blank" class="aspect-square bg-gray-200 relative group overflow-hidden rounded-sm md:rounded-xl">
+                        <img src="https://i.ibb.co.com/jvcPhV7R/Dedikasi-hasil-karya-siswa-siswi-SMK-Wiratama-45-1-Wonosobo-yang-menghasilkan-karya-karya-sehi.webp" alt="Galeri" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white transition-opacity">
+                            <i class="fab fa-instagram text-2xl"></i>
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/wiratama45_1" target="_blank" class="aspect-square bg-gray-200 relative group overflow-hidden rounded-sm md:rounded-xl">
+                        <img src="https://i.ibb.co.com/C5CFbFXw/STEMASA-JAYA-samuraipaint-samuraikurobushi-educationpainting.webp" alt="Galeri" class="w-full h-full object-cover">
+                    </a>
+                    <a href="https://www.instagram.com/wiratama45_1" target="_blank" class="aspect-square bg-gray-200 relative group overflow-hidden rounded-sm md:rounded-xl">
+                        <img src="https://i.ibb.co.com/DgbBYfpr/TEKNIK-MESIN-Competent-and-Broadly-Powered-Generations-Jangan-Bingung-dan-Putus-asa-jika-be.webp" alt="Galeri" class="w-full h-full object-cover">
+                    </a>
+                    <a href="https://www.instagram.com/wiratama45_1" target="_blank" class="aspect-square bg-gray-200 relative group overflow-hidden rounded-sm md:rounded-xl">
+                        <img src="https://i.ibb.co.com/bhhDRSh/DESAIN-KOMUNIKASI-VISUAL-Competent-and-Broadly-Powered-Generations-Jangan-Bingung-dan-Putus-1.webp" alt="Galeri" class="w-full h-full object-cover">
+                    </a>
+                    <!-- Foto ke 5 keatas (opsional di HP, bisa dibatasi pakai hidden) -->
+                    <a href="https://www.instagram.com/wiratama45_1" target="_blank" class="aspect-square bg-gray-200 relative group overflow-hidden rounded-sm md:rounded-xl">
+                        <img src="https://i.ibb.co.com/3mxphkLt/PEMBAGIAN-HADIAH-terimakasih-semuanya-telah-berpartisipasi-untuk-mengikuti-lomba-untuk-memeria.webp" alt="Galeri" class="w-full h-full object-cover">
+                    </a>
+                    <a href="https://www.instagram.com/wiratama45_1" target="_blank" class="aspect-square bg-gray-200 relative group overflow-hidden rounded-sm md:rounded-xl flex items-center justify-center bg-blue-50">
+                        <div class="text-center text-blue-600 font-medium">
+                            <i class="fas fa-plus-circle text-2xl mb-1"></i><br>
+                            <span class="text-xs">Lebih Banyak</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CTA Pendaftaran (Mobile Banner) -->
+        <section class="py-12 bg-blue-900 mx-4 md:mx-8 mb-16 rounded-3xl relative overflow-hidden shadow-2xl">
+            <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-blue-700 rounded-full opacity-50 blur-2xl"></div>
+            <div class="relative z-10 px-6 text-center">
+                <h2 class="text-2xl font-bold text-white mb-2">Pendaftaran Dibuka!</h2>
+                <p class="text-blue-200 text-sm mb-6">Siapkan dirimu menjadi tenaga profesional masa depan.</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqLlaB7KcatSRl6_16f2vV2OlQlb-x9s-OUs9hMT_yHViR1A/viewform" target="_blank" class="block w-full bg-yellow-500 active:bg-yellow-600 text-blue-950 font-bold py-3.5 rounded-xl shadow-lg shadow-yellow-500/30">
+                    <i class="fas fa-file-signature mr-2"></i> Isi Formulir Sekarang
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. Kontak & Footer (Mobile Simple Style) -->
+        <section id="kontak" class="bg-gray-900 text-gray-300 pt-16 pb-6 px-6 rounded-t-3xl border-t-4 border-blue-600">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-10 text-center">
+                    <img src="https://pbs.twimg.com/profile_images/1249850041998536704/Ypxn2dPm_400x400.jpg" alt="Logo" class="w-16 h-16 rounded-full mx-auto mb-4 border-2 border-gray-700">
+                    <h2 class="font-bold text-2xl text-white">SMK WIRATAMA 45.1</h2>
+                    <p class="text-xs tracking-widest text-gray-500 uppercase mt-1">Wonosobo, Jawa Tengah</p>
+                </div>
+
+                <!-- Action Buttons Khusus HP -->
+                <div class="grid grid-cols-2 gap-3 mb-10">
+                    <a href="https://wa.me/6285156900445" target="_blank" class="bg-green-600/20 border border-green-500/30 text-green-400 py-3 rounded-xl flex flex-col items-center justify-center gap-1 active:bg-green-600/30 transition">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        <span class="text-[10px] font-medium uppercase tracking-wider">WhatsApp</span>
+                    </a>
+                    <a href="https://share.google/0YVPJwj5naDXcKaai" target="_blank" class="bg-blue-600/20 border border-blue-500/30 text-blue-400 py-3 rounded-xl flex flex-col items-center justify-center gap-1 active:bg-blue-600/30 transition">
+                        <i class="fas fa-map-marker-alt text-2xl"></i>
+                        <span class="text-[10px] font-medium uppercase tracking-wider">Lokasi Maps</span>
+                    </a>
+                </div>
+
+                <div class="space-y-4 mb-10">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-building mt-1 w-5 text-center text-gray-500"></i>
+                        <div class="text-sm">
+                            <span class="block font-semibold text-white mb-1">Alamat Kampus:</span>
+                            <span class="block text-gray-400 leading-snug">Jl. Letjend. S. Parman No. 8B, Wonosobo Timur, Kec. Wonosobo 56311</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <i class="fas fa-phone-alt w-5 text-center text-gray-500"></i>
+                        <span class="text-sm text-gray-400">(0286) 321295 / 321078</span>
+                    </div>
+                </div>
+
+                <!-- Form Singkat (Mobile) -->
+                <div class="bg-gray-800 p-5 rounded-2xl mb-8">
+                    <h3 class="font-bold text-white mb-4 text-sm"><i class="far fa-paper-plane mr-2"></i>Kirim Pesan Cepat</h3>
+                    <input type="text" id="wa-name" placeholder="Nama Anda" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 mb-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                    <textarea id="wa-msg" placeholder="Pesan Anda..." rows="2" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 mb-3 text-sm text-white focus:outline-none focus:border-blue-500"></textarea>
+                    <button onclick="sendQuickWA()" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg text-sm active:bg-blue-700">Kirim ke WA Admin</button>
+                </div>
+
+                <!-- Footer Copyright -->
+                <div class="text-center border-t border-gray-800 pt-6">
+                    <div class="flex justify-center gap-4 mb-4">
+                        <a href="#" class="text-gray-500 hover:text-white"><i class="fab fa-facebook-f text-lg"></i></a>
+                        <a href="https://www.instagram.com/wiratama45_1" class="text-gray-500 hover:text-white"><i class="fab fa-instagram text-lg"></i></a>
+                        <a href="https://www.youtube.com/watch?v=5qS2c94xMlM" class="text-gray-500 hover:text-white"><i class="fab fa-youtube text-lg"></i></a>
+                    </div>
+                    <p class="text-[10px] text-gray-600 uppercase tracking-widest">&copy; 2026 SMK Wiratama 45.1</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Logika untuk mengubah warna Bottom Navigation saat diklik
+        function setActiveNav(element) {
+            // Hapus class active dari semua menu
+            document.querySelectorAll('.nav-item').forEach(nav => {
+                nav.classList.remove('active');
+                nav.querySelector('.nav-icon').classList.remove('bg-blue-100', 'text-blue-700', 'rounded-full', 'px-4');
+            });
+            
+            // Tambah class active ke menu yang diklik
+            element.classList.add('active');
+            element.querySelector('.nav-icon').classList.add('bg-blue-100', 'text-blue-700', 'rounded-full', 'px-4');
+        }
+
+        // Script Form WA Singkat
+        function sendQuickWA() {
+            const name = document.getElementById('wa-name').value;
+            const message = document.getElementById('wa-msg').value;
+            
+            if (!name || !message) {
+                alert('Isi Nama dan Pesan dulu ya!');
+                return;
+            }
+
+            const waNumber = '6285156900445';
+            const textToEncode = `Halo Admin SMK Wiratama 45.1,\n\nNama saya *${name}*.\n\n${message}`;
+            const waURL = `https://wa.me/${waNumber}?text=${encodeURIComponent(textToEncode)}`;
+            
+            window.open(waURL, '_blank');
+        }
+
+        // Efek sembunyikan Header atas saat scroll down (khas mobile app)
+        let lastScrollTop = 0;
+        window.addEventListener("scroll", function() {
+            let st = window.pageYOffset || document.documentElement.scrollTop;
+            if (st > 50) {
+                if (st > lastScrollTop){
+                    // Scroll Down - Sembunyikan Header
+                    document.getElementById("header").style.transform = "translateY(-100%)";
+                } else {
+                    // Scroll Up - Munculkan Header
+                    document.getElementById("header").style.transform = "translateY(0)";
+                }
+            } else {
+                document.getElementById("header").style.transform = "translateY(0)";
+            }
+            lastScrollTop = st <= 0 ? 0 : st;
+        }, false);
+    </script>
+</body>
+</html>
